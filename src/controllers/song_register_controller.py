@@ -1,3 +1,6 @@
+from src.models.repositories.musics_repository import musics_repository
+from src.models.entities.music import Music
+
 class SongRegisterController:
     def insert(self, new_song_info: dict) -> dict:
         try:
@@ -21,10 +24,22 @@ class SongRegisterController:
         
     def __verify_if_song_already_registered(self, new_song_info: dict) -> None:
         """Interação com models"""
-        pass
+        new_song_title = new_song_info["title"]
+        search_response = musics_repository.find_music(new_song_title) 
+        if search_response is not None:
+            raise ValueError("A musica ja esta cadastrada")
+        
+    
     def __insert_song(self, new_song_info: dict ) -> None:
         """Interação com models"""
-        pass
+        new_music = Music(
+            title=new_song_info["title"],
+            artist=new_song_info["artist"],
+            album=new_song_info["album"],
+            year=int(new_song_info["year"])
+        )
+        musics_repository.add_music(new_music)
+    
     def __format_response(self, new_song_info:dict) -> dict:
         return {
             "success": True,

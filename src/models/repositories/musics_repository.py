@@ -11,6 +11,7 @@ class __MusicsRepository:
         for music in self.__musics_list:
             if music.title == music_title:
                 return music
+        return None
     
     def get_all_musics(self) -> list:
         return self.__musics_list
