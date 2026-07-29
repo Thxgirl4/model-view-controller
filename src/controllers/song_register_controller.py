@@ -1,6 +1,8 @@
 from src.models.repositories.musics_repository import musics_repository
 from src.models.entities.music import Music
 
+
+# single responsability principle: this class is responsible for registering a song
 class SongRegisterController:
     def insert(self, new_song_info: dict) -> dict:
         try:

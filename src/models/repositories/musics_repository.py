@@ -15,6 +15,5 @@ class __MusicsRepository:
     
     def get_all_musics(self) -> list:
         return self.__musics_list
-    
 # singleton instance
 musics_repository = __MusicsRepository()    
