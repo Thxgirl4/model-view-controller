@@ -15,6 +15,8 @@ class SongRegisterController:
         year = int(new_song_info["year"])
         if year >=2027 or year <= 1900:
             raise ValueError("O ano da musica deve ser entre 1900 e 2027")
+        if year == str(new_song_info["year"]):
+            raise ValueError("O ano da musica deve ser um numero inteiro")
         
         
     def __verify_if_song_already_registered(self, new_song_info: dict) -> None:
