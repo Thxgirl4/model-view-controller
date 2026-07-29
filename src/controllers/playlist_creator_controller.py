@@ -13,7 +13,7 @@ class PlaylistCreatorController:
 
     def __get_all_musics_and_verify(self) -> list:
         musics = musics_repository.get_all_musics()
-        if musics is []:
+        if not musics:
             raise ValueError("Nenhuma musica cadastrada")
         
         return musics
