@@ -7,11 +7,13 @@ class SongRegisterView:
         title = input("Digite o titulo da musica: ")
         artist = input("Digite o artista da musica: ")
         album = input("Digite o album da musica: ")
+        year = input("Digite o ano da musica: ")
         
         new_song_info = {
             "title": title,
             "artist": artist,
-            "album": album
+            "album": album,
+            "year": year
         }
         
         return new_song_info
